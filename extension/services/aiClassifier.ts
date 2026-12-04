@@ -1,7 +1,7 @@
 import type { Settings, ClassificationResult } from '../types';
 
 const BASE_URL = 'https://api.deepseek.com';
-const MODEL = 'deepseek-chat';
+const MODEL = 'deepseek-flash';
 
 const CLASSIFY_SITE_PROMPT = `你是一个网页分类助手。根据网站域名和名称，判断这个网站的分类。
 
@@ -43,6 +43,7 @@ async function callAI(prompt: string): Promise<string | null> {
       },
       body: JSON.stringify({
         model: MODEL,
+        thinking: { type: 'disabled' },
         max_tokens: 128,
         messages: [{ role: 'user', content: prompt }],
         temperature: 0.2,
